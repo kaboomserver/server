@@ -7,7 +7,7 @@
         "type": "fill",
         "endpoint": "https://fill.papermc.io",
         "project": "paper",
-        "version": "26.3"
+        "version": "26.4.1"
     },
     "plugins": {
         "external": {
@@ -18,12 +18,13 @@
             },
             "plugins/FastAsyncWorldEdit.jar": {
                 "type": "zip",
-                "url": "https://ci.athion.net/job/FastAsyncWorldEdit/lastSuccessfulBuild/artifact/*zip*/archive.zip",
+                "url": "https://ci.athion.net/job/FastAsyncWorldEdit-Pull-Requests/job/PR-3761/lastSuccessfulBuild/artifact/*zip*/archive.zip",
                 "extract": "archive/artifacts/FastAsyncWorldEdit-Paper-*.jar"
             },
             "plugins/Geyser.jar": {
-                "type": "url",
-                "url": "https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot"
+                "type": "zip",
+                "url": "https://nightly.link/GeyserMC/Geyser/workflows/build/feature%2F26.4/Geyser-Spigot.zip",
+                "extract": "Geyser-Spigot.jar"
             },
             "plugins/ViaVersion.jar": {
                 "type": "zip",
@@ -44,7 +45,7 @@
         "internal": {
             "mods/PaperMixins.jar": {
                 "type": "url",
-                "url": "https://github.com/kaboomserver/papermixins/releases/download/papermixins-26.3/paper-mixins-master.jar"
+                "url": "https://github.com/kaboomserver/papermixins/releases/download/papermixins-26.4/paper-mixins-master.jar"
             },
             "plugins/CommandSpy.jar": {
                 "type": "url",
