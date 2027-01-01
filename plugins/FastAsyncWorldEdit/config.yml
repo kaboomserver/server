@@ -1,9 +1,9 @@
 # These first 6 aren't configurable
 issues: "https://github.com/IntellectualSites/FastAsyncWorldEdit/issues"
-wiki: "https://intellectualsites.github.io/fastasyncworldedit-documentation/"
-date: "Thu Nov 12 00:00:00 GMT-03:00 2026"
+wiki: "https://intellectualsites.gitbook.io/fastasyncworldedit/"
+date: "Sun Jan 31 00:00:00 GMT-03:00 2027"
 build: "https://ci.athion.net/job/FastAsyncWorldEdit/0"
-commit: "https://github.com/IntellectualSites/FastAsyncWorldEdit/commit/f040a36f"
+commit: "https://github.com/IntellectualSites/FastAsyncWorldEdit/commit/f5aaf135"
 platform: "Bukkit"
 # Set true to enable WorldEdit restrictions per region (e.g. PlotSquared or WorldGuard).
 # To be allowed to WorldEdit in a region, users need the appropriate
@@ -104,7 +104,7 @@ web:
   #  - Adding '*' to the list will allow any host, but this is NOT adviseable
   #  - Crash exploits exist with malformed images
   #  - See: https://medium.com/chargebee-engineering/perils-of-parsing-pixel-flood-attack-on-java-imageio-a97aeb06637d
-  allowed-image-hosts: 
+  allowed-image-hosts:
   - "i.imgur.com"
 
 extent:

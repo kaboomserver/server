@@ -133,11 +133,6 @@ use-1_15-instant-respawn: true
 serverside-blockconnections: false
 # Sets the method for the block connections (world for highly experimental (USE AT OWN RISK) world-level or packet for packet-level)
 blockconnection-method: packet
-# When activated, only the most important blocks are stored in the blockstorage. (fences, glass panes etc. won't connect to solid blocks)
-reduce-blockstorage-memory: true
-# When activated with serverside-blockconnections, flower parts with blocks above will be sent as stems
-# Useful for lobbyservers where users can't build and those stems are used decoratively
-flowerstem-when-block-above: false
 # Vines that are not connected to blocks will be mapped to air, else 1.13+ would still be able to climb up on them.
 vine-climb-fix: false
 #
@@ -173,7 +168,11 @@ enforce-secure-chat: false
 # Handles items with invalid count values (higher than max stack size) on 1.20.3 servers.
 handle-invalid-item-count: false
 #
-# Hides scoreboard numbers for 1.20.3+ clients on older server versions.
+# Backs up the original data of nested items (e.g. in shulker boxes or bundles) for 1.20.5+ clients on 1.20.4 and older servers.
+# This keeps their data intact when taken out individually in creative mode, but greatly increases the size of deeply nested items.
+backup-nested-items: false
+#
+# Hides sidebar scoreboard numbers for 1.20.3+ clients on older server versions.
 hide-scoreboard-numbers: false
 #
 # Fixes 1.21+ clients on 1.20.5 servers placing water/lava buckets at the wrong location when moving fast, NOTE: This may cause issues with anti-cheat plugins.
@@ -181,6 +180,16 @@ fix-1_21-placement-rotation: true
 #
 # If enabled, cancel swing packets sent while having an inventory opened on 1.15.2 and below servers. This can cause false positives with anti-cheat plugins.
 cancel-swing-in-inventory: true
+#
+# If enabled, 1.20.5+ clients on 1.20.4 or older servers can't jump with negative jump boost levels (the effect icon is hidden while active)
+emulate-negative-jump-boost: true
+#
+# If enabled, item data sent by 1.20.5-1.21.4 clients when clicking in inventories is dropped without being read, making the server always resync the inventory instead, working around protocol exploits.
+# Even with this option enabled, it's recommended to instead block the full range of clients instead.
+ignore-1_20_5-1_21_4-click-items: true
+#
+# If enabled, 26.4+ clients on 26.3 or older servers get the same smooth biome borders as 26.3 clients instead of blocky 4x4x4 borders, at the cost of more processing per chunk.
+emulate-26_3-biome-zoom: false
 #
 #----------------------------------------------------------#
 #             1.9+ CLIENTS ON 1.8 SERVERS OPTIONS          #
@@ -191,6 +200,8 @@ cancel-swing-in-inventory: true
 prevent-collision: false
 # If the above is true, should we automatically team players until you do?
 auto-team: false
+# If the above is true, what should the team name be?
+auto-team-name: viaversion
 # When enabled, 1.9+ will be able to block by using shields
 shield-blocking: false
 # If this setting is active, the main hand is used instead of the off-hand to trigger the blocking of the player.
@@ -202,6 +213,7 @@ no-delay-shield-blocking: false
 # (Requires "shield-blocking" to be enabled)
 show-shield-when-sword-in-hand: false
 # Enable player tick simulation, this fixes eating, drinking, nether portals.
+# Ignored for clients on 1.21.2+, where it instead uses its end_tick packet on a packet level.
 simulate-pt: false
 # Should we use nms player to simulate packets, (may fix anti-cheat issues)
 nms-player-ticking: false
@@ -227,3 +239,5 @@ left-handed-handling: false
 cancel-block-sounds: true
 # If enabled, 1.21.11+ clients on 1.8 servers will get wider entity hitboxes when attacking with items
 use-1_8-hitbox-margin: true
+# Removes the glowing/elytra flying entity status bits sent by 1.8 servers, which are ignored by 1.8 clients but rendered by 1.9+ clients
+validate-1_8-entity-status-bits: true
